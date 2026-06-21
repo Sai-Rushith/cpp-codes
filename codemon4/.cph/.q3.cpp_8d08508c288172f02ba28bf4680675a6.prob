@@ -1,0 +1,1 @@
+{"name":"Local: q3","url":"c:\\Users\\pc\\Desktop\\c++codes\\codemon4\\q3.cpp","tests":[{"id":1766300906804,"input":"5\n0 1 1 1 1\n1 0 0 0 1\n0 0 1 1 0\n0 0 1 0 0\n0 0 0 1 0","output":"2\n2\n1\n2\nNO WAY"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"c:\\Users\\pc\\Desktop\\c++codes\\codemon4\\q3.cpp","group":"local","local":true}

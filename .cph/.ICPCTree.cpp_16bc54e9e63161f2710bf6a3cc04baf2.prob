@@ -1,0 +1,1 @@
+{"name":"Local: ICPCTree","url":"c:\\Users\\pc\\Desktop\\c++codes\\ICPCTree.cpp","tests":[{"id":1755071989922,"input":"1\n7 4 4","output":""},{"id":1755073150663,"input":"2\n3 2 3\n4 2 3","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"c:\\Users\\pc\\Desktop\\c++codes\\ICPCTree.cpp","group":"local","local":true}

@@ -1,0 +1,113 @@
+// Sai_Rushith --version
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long
+#define f(i,n) for(int i=0;i<n;i++)
+#define vi vector<int>
+#define vll vector<ll>
+
+const ll mod = 1e9 + 7;
+
+ll gcd(ll a, ll b) {
+    while (b != 0) {
+        a %= b;
+        swap(a, b);
+    }
+    return a;
+}
+
+ll gethash(string s) {
+    ll hash = 0;
+    for (char c : s) {
+        hash = (hash * 31 + (c - 'a' + 1)) % mod;
+    }
+    return hash;
+}
+
+vector<int> rabin_karp(string const& s, string const& t) {
+    const int p = 31; 
+    const int m = 1e9 + 9;
+    int S = s.size(), T = t.size();
+
+    vector<long long> p_pow(max(S, T)); 
+    p_pow[0] = 1; 
+    for (int i = 1; i < (int)p_pow.size(); i++) 
+        p_pow[i] = (p_pow[i-1] * p) % m;
+
+    vector<long long> h(T + 1, 0); 
+    for (int i = 0; i < T; i++)
+        h[i+1] = (h[i] + (t[i] - 'a' + 1) * p_pow[i]) % m; 
+    long long h_s = 0; 
+    for (int i = 0; i < S; i++) 
+        h_s = (h_s + (s[i] - 'a' + 1) * p_pow[i]) % m; 
+
+    vector<int> occurrences;
+    for (int i = 0; i + S - 1 < T; i++) {
+        long long cur_h = (h[i+S] + m - h[i]) % m;
+        if (cur_h == h_s * p_pow[i] % m)
+            occurrences.push_back(i);
+    }
+    return occurrences;
+}
+
+
+
+
+int main() {
+      
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+  ll t;
+  cin>>t;
+
+  while(t--){
+    ll n;
+    cin >> n;
+
+    vector<int> a(n);
+    for (int i = 0; i < n; ++i)
+        cin >> a[i];
+
+    
+    vector<int> next_diff(n, -1);
+    int last = -1;
+    for (int i = n - 2; i >= 0; --i) {
+        if (a[i] != a[i + 1]) {
+            last = i;
+        }
+        next_diff[i] = last;
+    }
+
+    int q;
+    cin >> q;
+    while (q--) {
+        int l, r;
+        cin >> l >> r;
+        l--, r--;
+
+        if (next_diff[l] != -1 && next_diff[l] < r) {
+            cout << next_diff[l] + 1 << " " << next_diff[l] + 2 << '\n';
+        } else {
+            cout << -1 << " " << -1 << '\n';
+        }
+    }
+
+   cout<<endl;
+    
+  }
+      
+            
+        
+        
+        
+        
+         
+        
+        
+    
+   
+    
+    
+    return 0;
+}
